@@ -12,6 +12,11 @@ spec:
       modelPuller: "{{ $nimModel.image.repository }}:{{ $nimModel.image.tag }}"
       pullSecret: {{ .Values.imagePullSecret.name }}
       authSecret: {{ .Values.ngcApiSecret.name }}
+      {{- with ($nimModel.model).profiles }}
+      model:
+        profiles:
+          {{- toYaml . | nindent 10 }}
+      {{- end }}
   storage:
     pvc:
       create: {{ $nimModel.storage.pvc.create | default true }}
