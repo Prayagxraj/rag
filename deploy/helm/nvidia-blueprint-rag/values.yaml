@@ -884,6 +884,9 @@ nimOperator:
         timeoutSeconds: 5
 
 # subsection: nvidia-nim-llama-nemotron-embed-1b-v2
+# For text and vision embedding and reranking NIMs, set model.profiles under the
+# corresponding nimOperator entry to restrict NIMCache downloads to those profile IDs.
+# Omitting the list or setting it to [] leaves profile selection to the operator.
 # NIM Text Embedding (disabled by default; VLM embedding is the default — see nvidia-nim-llama-nemotron-embed-vl-1b-v2 below)
   nvidia-nim-llama-nemotron-embed-1b-v2:
     enabled: false
